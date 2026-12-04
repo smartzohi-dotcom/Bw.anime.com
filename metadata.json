@@ -1,0 +1,6 @@
+{
+  "name": "BW ANIME X",
+  "description": "Unofficial fan-made visual gaming control panel with interactive game selection and draggable floating overlay menu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
