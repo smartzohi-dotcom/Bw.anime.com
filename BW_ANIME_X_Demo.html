@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>BW ANIME X — Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#5c0909 0,#160707 36%,#070707 76%);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+main{max-width:520px;margin:auto;padding:22px 16px 100px}.top{text-align:center;padding:18px 0 14px}
+.brand{font-size:34px;font-weight:1000;letter-spacing:2px;text-shadow:0 0 18px #f22}.x{color:#ff3030}
+.tag{display:inline-block;margin-top:9px;padding:5px 10px;border:1px solid #ff4545;border-radius:20px;color:#ff9a9a;font-size:10px;letter-spacing:2px;font-weight:bold}
+.warning{background:#2a1717;border:1px solid #8e3535;color:#ffcaca;padding:11px;border-radius:12px;font-size:12px;line-height:1.45;text-align:center;margin:8px 0 16px}
+.card{background:linear-gradient(145deg,#1d1d1d,#101010);border:1px solid #393939;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 8px 22px #0007}
+h2{font-size:15px;letter-spacing:1px;margin:0 0 13px;color:#ff7777}
+button{width:100%;padding:14px 12px;border:1px solid #4b4b4b;border-radius:11px;background:#252525;color:white;font-weight:bold;font-size:14px;margin:5px 0;cursor:pointer}
+button:disabled{opacity:.38;cursor:not-allowed}
+.primary{background:linear-gradient(90deg,#b90000,#ff3030);border:0}
+.green{border-color:#8c3939}
+.small{font-size:11px;color:#aaa;line-height:1.5}.state{font-size:12px;color:#ffaaaa;min-height:18px;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid button{min-height:58px}
+.lock{color:#ff7777;font-size:11px;letter-spacing:1px}
+#float{position:fixed;right:14px;bottom:16px;width:min(285px,calc(100vw - 28px));z-index:4;background:#151515;border:1px solid #ff4040;border-radius:15px;box-shadow:0 12px 36px #000c;overflow:hidden}
+#floatHead{padding:12px;background:linear-gradient(90deg,#8e0000,#ed2020);font-weight:900;display:flex;justify-content:space-between;align-items:center;touch-action:none}
+#floatBody{padding:11px;display:grid;gap:6px}#floatBody button{margin:0;text-align:left;padding:11px}
+#float.min #floatBody{display:none}#float.min{width:160px}
+#floatHead button{width:auto;margin:0;padding:3px 9px;background:#550000;border:0}
+#notice{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#222;border:1px solid #555;padding:10px 14px;border-radius:10px;z-index:9;display:none;font-size:12px;max-width:90vw}
+.hidden{display:none!important}.demoMark{font-size:10px;color:#ff7777;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div id="notice"></div>
+<main>
+ <header class="top">
+  <div class="brand">BW ANIME <span class="x">X</span></div>
+  <div class="tag">NON-FUNCTIONAL UI DEMO</div>
+ </header>
+ <div class="warning"><b>DEMO ONLY</b><br>This is a visual mockup. It does not request Android permissions, connect to Shizuku, modify Free Fire, or provide Aimbot, EXP or Anti-Ban.</div>
+
+ <section class="card">
+  <h2>01 / PERMISSION STATUS</h2>
+  <button class="primary" id="perm">GRANT PERMISSION — DEMO</button>
+  <div class="state" id="permState">Status: Not granted (simulation)</div>
+  <p class="small">This button only changes the demo display. No real device permission is requested.</p>
+ </section>
+
+ <section class="card">
+  <h2>02 / SHIZUKU</h2>
+  <button id="shizuku">APPLY SHIZUKU</button>
+  <div class="state" id="shizukuState">Status: Not connected</div>
+  <p class="small">No Shizuku setup or authorization is performed by this demo.</p>
+ </section>
+
+ <section class="card">
+  <h2>03 / START PANEL</h2>
+  <button class="primary" id="start" disabled>START <span class="lock">• LOCKED</span></button>
+  <div class="state" id="startState">Locked — this demo cannot activate panel features.</div>
+ </section>
+
+ <section class="card">
+  <h2>04 / SELECT GAME</h2>
+  <button id="select">SELECT GAME</button>
+  <div id="games" class="grid hidden">
+   <button data-game="Free Fire">FREE FIRE</button>
+   <button data-game="Free Fire MAX">FREE FIRE MAX</button>
+  </div>
+  <div class="state" id="gameState">No game selected</div>
+  <p class="small">Game selection is a visual demo only. It will not launch another app.</p>
+ </section>
+
+ <section class="card">
+  <h2>05 / FLOATING MODE MENU</h2>
+  <p class="small">Use the floating BW ANIME X menu. All listed controls are visual-only.</p>
+  <button id="showFloat">SHOW FLOATING MENU</button>
+ </section>
+ <p class="small" style="text-align:center">Unofficial fan-made visual mockup. Not affiliated with Garena.</p>
+</main>
+
+<div id="float" class="hidden">
+ <div id="floatHead"><span>BW ANIME X <small>DEMO</small></span><span><button id="min">−</button> <button id="hide">×</button></span></div>
+ <div id="floatBody">
+  <button data-feature="AIMBOT">AIMBOT <span class="lock"> · DEMO ONLY</span></button>
+  <button data-feature="EXP">EXP <span class="lock"> · DEMO ONLY</span></button>
+  <button data-feature="ANTI-BAN">ANTI-BAN <span class="lock"> · DEMO ONLY</span></button>
+  <div class="small">No game functions are active. These switches do not affect gameplay.</div>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function note(s){$('notice').textContent=s;$('notice').style.display='block';clearTimeout(note.t);note.t=setTimeout(()=>$('notice').style.display='none',2100)}
+$('perm').onclick=()=>{$('permState').textContent='Status: Demo permission screen viewed (no real permission)';note('Simulation only. Android permission not requested.');};
+$('shizuku').onclick=()=>{$('shizukuState').textContent='Status: Not connected — demo cannot authorize Shizuku';note('No Shizuku connection was made.');};
+$('select').onclick=()=>$('games').classList.toggle('hidden');
+document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{$('gameState').textContent='Selected in demo: '+b.dataset.game;note(b.dataset.game+' selected (visual only)');});
+$('start').onclick=()=>note('Start is disabled in this non-functional demo.');
+$('showFloat').onclick=()=>{$('float').classList.remove('hidden');$('float').classList.remove('min');};
+$('hide').onclick=()=>$('float').classList.add('hidden');
+$('min').onclick=()=>$('float').classList.toggle('min');
+document.querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>note(b.dataset.feature+' is a visual-only demo option.'));
+const menu=$('float'),head=$('floatHead');let drag=false,sx=0,sy=0,l=0,t=0;
+head.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;const r=menu.getBoundingClientRect();sx=e.clientX;sy=e.clientY;l=r.left;t=r.top;head.setPointerCapture(e.pointerId)});
+head.addEventListener('pointermove',e=>{if(!drag)return;menu.style.left=Math.max(4,Math.min(innerWidth-menu.offsetWidth-4,l+e.clientX-sx))+'px';menu.style.top=Math.max(4,Math.min(innerHeight-menu.offsetHeight-4,t+e.clientY-sy))+'px';menu.style.right='auto';menu.style.bottom='auto'});
+head.addEventListener('pointerup',()=>drag=false);head.addEventListener('pointercancel',()=>drag=false);
+</script>
+</body></html>
